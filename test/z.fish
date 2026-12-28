@@ -62,4 +62,10 @@ cd_some
 
 @test "z -x works" 1 = (begin; z foo; and z -x; and cd ..; and z foo; end >/dev/null; echo $status)
 
+mkdir -p "$pth/--invalid-option"
+cd "$pth/--invalid-option"
+cd "$pth"
+@test "unknown option does not become a directory search" 2 -eq (z --invalid-option 2>/dev/null; echo $status)
+@test "a dash-prefixed search term is accepted after --" "$pth/--invalid-option" = (z -e -- --invalid-option)
+
 rm -rf $pth
