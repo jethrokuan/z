@@ -24,7 +24,7 @@ function __z -d "Jump to a recent directory."
 
     set -l options h/help c/clean e/echo l/list p/purge r/rank t/recent d/directory x/delete
 
-    argparse $options -- $argv
+    argparse $options -- $argv; or return
 
     if set -q _flag_help
         __print_help
